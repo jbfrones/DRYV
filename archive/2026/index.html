@@ -1,1 +1,31 @@
-
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026 / No More Mr. Nice Guy / DRYV</title>
+<style>
+:root{--red:#ed320c;--ink:#171717;--paper:#f7f5f0}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px clamp(18px,5vw,72px);border-bottom:1px solid #2223}.brand{font-size:26px;font-weight:1000;font-style:italic;letter-spacing:-.09em;text-decoration:none}.top nav{display:flex;gap:24px}.top nav a{font-size:11px;text-decoration:none;letter-spacing:.15em;text-transform:uppercase}.shell{width:min(100% - 36px,1240px);margin:auto}.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}.hero{padding:clamp(42px,8vw,100px) 0 50px;display:grid;grid-template-columns:1fr minmax(180px,300px);align-items:end;gap:36px}.hero h1{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-stretch:condensed;text-transform:uppercase;font-size:clamp(58px,10vw,150px);line-height:.87;letter-spacing:-.035em;color:var(--red);margin:22px 0}.subtitle{font-size:clamp(19px,3vw,34px);font-weight:800;max-width:600px;line-height:1.1}.poster{width:100%;height:auto;display:block;box-shadow:10px 10px 0 #e6ded4}.divider{border-top:1px solid #2226;padding:20px 0 15px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}.divider h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin:0}.counter{font-size:12px;letter-spacing:.2em;font-variant-numeric:tabular-nums}.gallery{padding:24px 0 72px}.stage{background:#fff;border:1px solid #2222;display:flex;align-items:center;justify-content:center;min-height:220px}.stage img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;opacity:1;transition:opacity .35s ease}.stage img.fading{opacity:0}.gallery-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:15px}.gallery-controls button{cursor:pointer;border:1px solid #1d1d1d;background:transparent;color:var(--ink);padding:12px 20px;font:700 12px Arial,sans-serif;letter-spacing:.1em}.gallery-controls button[aria-pressed="true"]{background:var(--ink);color:white}.gallery-controls button:hover,.gallery-controls button:focus-visible{background:var(--ink);color:white}.gallery-controls button:focus-visible,.top a:focus-visible,.bottom a:focus-visible{outline:3px solid var(--red);outline-offset:3px}.hint{font-size:11px;color:#666;text-align:center}.bottom{border-top:1px solid #2225;padding:26px 0 48px;display:flex;justify-content:space-between;gap:20px}.bottom a{text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:48px;gap:28px}.poster{width:min(65%,270px)}.hero h1{font-size:clamp(56px,14vw,100px)}.gallery{padding-bottom:42px}.stage img{max-height:65vh}.hint{display:none}.top nav{gap:14px}.bottom{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage img{transition:none}}
+</style></head><body>
+<header class="top"><a class="brand" href="../../../index.html">DRYV</a><nav><a href="../../../index.html#archive">Archive</a><a href="../2025/">2025 ↗</a></nav></header>
+<main class="shell"><section class="hero" aria-labelledby="title"><div><div class="eyebrow">DRYV Symposium / Archive / 2026</div><h1 id="title">No More<br>Mr. Nice Guy</h1><p class="subtitle">How to thrive in turbulent times</p><p class="eyebrow" style="margin-top:30px">Oslo / March 21st</p></div><img class="poster" src="slides/26-00.jpg" alt="DRYV 2026 symposium poster"></section>
+<section aria-labelledby="gallery-title"><div class="divider"><h2 id="gallery-title">Fragments from 2026</h2><span class="counter" id="counter" aria-live="polite">01 / 05</span></div><div class="gallery"><div class="stage"><img id="current-slide" src="slides/26-01.png" alt="Presentation slide 1 of 5"></div><div class="gallery-controls"><button type="button" id="prev" aria-label="Previous slide">← PREV</button><button type="button" id="pause" aria-pressed="false" aria-label="Pause automatic slideshow">Ⅱ PAUSE</button><button type="button" id="next" aria-label="Next slide">NEXT →</button></div></div></section>
+<footer class="bottom"><a href="../../../index.html#archive">← Back to archive</a><a href="../2025/">2025 / Previous edition →</a></footer></main>
+<script>
+(()=>{'use strict';
+const files=['26-01.png','26-02.png','26-03.png','26-04.png','26-05.png'];
+const img=document.getElementById('current-slide'),counter=document.getElementById('counter'),stage=document.querySelector('.stage'),pause=document.getElementById('pause');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let current=0,timer=null,fadeTimer=null,paused=false,hovered=false;
+function clearTimers(){clearTimeout(timer);clearTimeout(fadeTimer);timer=null;fadeTimer=null;}
+function schedule(){clearTimeout(timer);if(!paused&&!hovered&&!document.hidden)timer=setTimeout(()=>show(current+1),6000);}
+function show(n){clearTimers();const next=(n+files.length)%files.length;
+const update=()=>{current=next;img.src='slides/'+files[current];img.alt='Presentation slide '+(current+1)+' of '+files.length;counter.textContent=String(current+1).padStart(2,'0')+' / '+String(files.length).padStart(2,'0');img.classList.remove('fading');schedule();};
+if(reduced){update();return;}img.classList.add('fading');fadeTimer=setTimeout(update,350);}
+function setPaused(value){paused=value;pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'▶ PLAY':'Ⅱ PAUSE';pause.setAttribute('aria-label',paused?'Resume automatic slideshow':'Pause automatic slideshow');if(paused)clearTimeout(timer);else schedule();}
+document.getElementById('prev').addEventListener('click',()=>show(current-1));
+document.getElementById('next').addEventListener('click',()=>show(current+1));
+pause.addEventListener('click',()=>setPaused(!paused));
+stage.addEventListener('mouseenter',()=>{hovered=true;clearTimeout(timer)});
+stage.addEventListener('mouseleave',()=>{hovered=false;schedule()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else schedule()});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+schedule();
+})();
+</script></body></html>
